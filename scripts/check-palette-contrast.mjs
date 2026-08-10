@@ -197,12 +197,19 @@ function contrast(c1, c2) {
 }
 
 // ── skin definitions ───────────────────────────────────────────────────────
+// SOFT cushion: a token that passes the hard WCAG floor but sits within this
+// margin of it is flagged as a `⚠ SOFT` warning (non-failing). This catches
+// palettes whose accent/text contrast has been tuned right to the edge — any
+// future +1-brightness nudge would silently break WCAG. Pure early-warning;
+// it never affects the exit code.
+const CUSHION = { nonText: 0.3, text: 0.3, faint: 0.3 };
+
 const TOKENS = [
-  ['interactive-accent', 'accent≥3.0', T.nonText],
-  ['text-accent', 'text-accent≥4.5', T.text],
-  ['text-normal', 'text-normal≥4.5', T.text],
-  ['text-muted', 'text-muted≥4.5', T.text],
-  ['text-faint', 'text-faint≥3.0', T.faint],
+  ['interactive-accent', 'accent≥3.0', T.nonText, CUSHION.nonText],
+  ['text-accent', 'text-accent≥4.5', T.text, CUSHION.text],
+  ['text-normal', 'text-normal≥4.5', T.text, CUSHION.text],
+  ['text-muted', 'text-muted≥4.5', T.text, CUSHION.text],
+  ['text-faint', 'text-faint≥3.0', T.faint, CUSHION.faint],
 ];
 
 const SCHEMES = [
@@ -213,6 +220,7 @@ const SCHEMES = [
 let failures = 0;
 let checked = 0;
 let advisoryWarn = 0;
+let softWarn = 0;
 const lines = [];
 
 for (const scheme of SCHEMES) {
@@ -239,7 +247,7 @@ for (const scheme of SCHEMES) {
     let bg;
     try { bg = parseColor(bgRaw); }
     catch (err) { lines.push(`⚠  ${e.tag}: bg ${err.message}`); continue; }
-    for (const [varName, name, thr] of TOKENS) {
+    for (const [varName, name, thr, cushion] of TOKENS) {
       // The parent selector `body.cn-xxx.theme-light` also matches the sub-block
       // prefixes `:not(.is-mobile)` / `.is-mobile`. Use a negative lookahead so
       // `lastDecl` resolves the token from the parent block, not a sub-block.
@@ -259,7 +267,13 @@ for (const scheme of SCHEMES) {
         if (scheme.strict) failures++;
         else { advisoryWarn++; lines.push(`⚠  ${e.tag.padEnd(20)} ${name}: ${ratio.toFixed(2)}:1 < AA ${thr}:1 (advisory)`); continue; }
       }
-      lines.push(`${ok ? '✓' : '✗'}  ${e.tag.padEnd(20)} ${name}: ${ratio.toFixed(2)}:1`);
+      // Soft cushion: passes the floor but within `cushion` of it → early warning.
+      if (ok && ratio < thr + cushion) {
+        softWarn++;
+        lines.push(`⚠  ${e.tag.padEnd(20)} ${name}: ${ratio.toFixed(2)}:1 (SOFT — within ${cushion.toFixed(1)} of AA ${thr}:1, tune with care)`);
+      } else {
+        lines.push(`${ok ? '✓' : '✗'}  ${e.tag.padEnd(20)} ${name}: ${ratio.toFixed(2)}:1`);
+      }
     }
   }
 }
@@ -275,4 +289,5 @@ if (failures > 0) {
   process.exit(1);
 }
 const msg = `\n✓ All ${checked} token checks evaluated (${failures} hard failures).`;
-console.log(advisoryWarn > 0 ? `${msg} ${advisoryWarn} advisory warning(s) — verify visually.` : msg);
+const softPart = softWarn > 0 ? ` ${softWarn} SOFT warning(s) — contrast within margin of AA, tune with care.` : '';
+console.log(advisoryWarn > 0 ? `${msg} ${advisoryWarn} advisory warning(s) — verify visually.${softPart}` : `${msg}${softPart}`);

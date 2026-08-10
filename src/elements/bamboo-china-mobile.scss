@@ -1,6 +1,10 @@
 
 body.is-mobile {
-  // Liquid Glass
+  // Liquid Glass（毛玻璃浮起系统，桌面版定义见 bamboo-china.scss 的浮起遮罩层）。
+  // 注意：这些 ::after / ::before 遮罩伪元素上声明的 position:absolute / inset:0 /
+  // z-index / pointer-events:none / backdrop-filter / filter:blur(1px) 是遮罩层自身
+  // 的属性，并非对底层组件同名属性的「重定义」。审计脚本 audit_cascade 会把伪元素的
+  // 属性与组件元素属性误报为「跨层冗余覆盖」，属分析器误判，请勿据此删除本段。
   &:where(.is-phone) .mod-root .workspace-leaf-content[data-type="markdown"] .view-actions button:nth-last-child(2),
   &:where(.is-phone) .prompt-input,
   &:where(.is-phone) .prompt-input-container .prompt-input-cta:not(:empty),
