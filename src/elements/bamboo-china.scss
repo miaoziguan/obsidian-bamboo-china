@@ -239,9 +239,9 @@ body {
     --toggle-thumb-width: 37px;
     --toggle-width: 68px;
 
-    .checkbox-container {
-      --interactive-accent: var(--color-green);
-    }
+    // Mobile toggle follows the mood accent (same as desktop + Obsidian 1.13+
+    // "sliders use accent color"). Previously hardcoded to --color-green, which
+    // broke the "100% colour driven by mood" brand contract.
   }
 
   .checkbox-container {
