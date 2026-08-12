@@ -179,6 +179,11 @@ body {
     .clickable-icon {
       min-width: var(--tab-action-width);
     }
+    // Setting controls (installed plugin card actions, hotkey icons, etc.)
+    // should stay compact; the 40px tab-action width makes their row too spread.
+    .setting-item-control .clickable-icon {
+      min-width: auto;
+    }
     .clickable-icon:not([aria-disabled="true"]):hover,
     .clickable-icon.has-active-menu,
     .modal-close-button:hover,
