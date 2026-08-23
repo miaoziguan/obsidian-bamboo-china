@@ -100,10 +100,6 @@
   .view-header:not(.view-header-always-show):not(:hover) .view-header-title-container > div:not(:focus-within) {
     opacity: var(--header-title-opacity, 0);
   }
-  body.is-phone .view-header-title {
-    font-size: inherit;
-  }
-
   .document-search-buttons,
   .document-replace-buttons {
     flex-grow: 0;

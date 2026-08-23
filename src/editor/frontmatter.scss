@@ -2,14 +2,7 @@
   body {
     --metadata-label-width: calc(9em * var(--metadata-label-width-modifier, 1));
   }
-  body.is-phone {
-    --metadata-label-width: calc(7.5em * var(--metadata-label-width-modifier, 1));
-  }
 
-  body.is-mobile .metadata-content {
-    background-color: transparent;
-    padding: 0;
-  }
   .metadata-container {
     --metadata-divider-width: 0;
   }
@@ -120,13 +113,6 @@
       .metadata-property-key,
       .text-icon-button {
         padding: 8px 16px;
-      }
-    }
-
-    &.is-mobile .metadata-container {
-      .metadata-property-key,
-      .text-icon-button {
-        padding-inline-end: 4px;
       }
     }
 

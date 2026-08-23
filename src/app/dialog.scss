@@ -49,76 +49,7 @@ body:not(.is-phone) {
   }
 }
 
-body.is-mobile {
-  .menu,
-  .suggestion-container {
-    .menu-item-icon .svg-icon {
-      --icon-size: var(--icon-s);
-      --icon-stroke: var(--icon-s-stroke-width);
-    }
-  }
-}
-
-body.is-phone {
-  --menu-padding: 32px 16px;
-
-  .menu {
-    border-radius: var(--radius-l) var(--radius-l) 0 0;
-    overflow: hidden;
-
-    .menu-grabber {
-      margin: 8px auto;
-      position: absolute;
-      inset: 0;
-    }
-    .menu-scroll {
-      max-height: 80vh;
-    }
-    .menu-item {
-      padding: calc(16px * var(--density-modifier)) 20px;
-      font-size: var(--nav-item-size);
-      gap: 16px;
-      border-radius: 0;
-    }
-    .menu-item:only-child {
-      border-radius: var(--radius-s);
-    }
-    .menu-separator {
-      margin: calc(12px * var(--density-modifier)) 16px;
-    }
-  }
-
-  .suggestion-container {
-    border-radius: var(--radius-l);
-
-    .suggestion-item {
-      border-radius: var(--radius-m);
-      padding: calc(8px * var(--density-modifier)) 16px;
-    }
-  }
-}
-
-body.is-tablet {
-  .menu,
-  .suggestion-container {
-    border: 1px solid var(--background-modifier-border-hover);
-    border-radius: var(--menu-radius);
-    overflow: auto;
-    max-height: 80vh;
-
-    .menu-scroll {
-      overflow: visible;
-    }
-
-    .menu-item {
-      padding: calc(8px * var(--density-modifier)) 12px;
-      font-size: var(--font-ui-small);
-    }
-    .menu-item-title {
-      max-width: 240px;
-    }
-  }
-}
+// Mobile adaptation removed — falls back to Obsidian default mobile dialogs.
 
 // Modal
 body {
@@ -177,33 +108,6 @@ body:not(.is-mobile) {
 
 body:not(.is-phone) {
   --modal-radius: var(--radius-l);
-}
-
-body.is-phone {
-  .modal-container.mod-confirmation .modal:not(.mod-sidebar-layout) {
-    --modal-radius: var(--radius-l) var(--radius-l) 0 0;
-  }
-
-  .modal:not(.mod-sidebar-layout) {
-    .modal-header {
-      border-bottom: none;
-      padding-top: 24px;
-    }
-
-    .modal-content {
-      padding: var(--safe-area-inset-side);
-    }
-
-    .modal-nav-action {
-      position: relative;
-      background-color: var(--interactive-normal);
-      margin: 0 var(--safe-area-inset-side) 8px;
-    }
-
-    & > button:last-child {
-      margin-bottom: var(--safe-area-inset-bottom);
-    }
-  }
 }
 
 // Notice

@@ -93,45 +93,12 @@ body {
   --background-modifier-border-hover: var(--background-modifier-border);
   --background-modifier-border-focus: hsla(var(--interactive-accent-hsl), 0.5);
 
-  &.is-mobile {
-    --titlebar-background: transparent;
-    --titlebar-background-focused: transparent;
-    --background-modifier-form-field: var(--interactive-normal);
-
-    --radius-s: calc(16px * var(--radius-modifier));
-    --radius-m: calc(24px * var(--radius-modifier));
-    --radius-l: calc(32px * var(--radius-modifier));
-    --radius-xl: calc(40px * var(--radius-modifier));
-    --radius-xs: calc(4px * var(--radius-modifier));
-
-    --input-radius: var(--radius-l);
-    --input-height: 48px;
-    --input-padding: 0 var(--side-padding);
-  }
-
   // Focus ring is applied globally in app/root.scss (token-driven,
   // :focus-visible only) so every skin shares one consistent indicator.
   // Bamboo China still tunes it via --bc-focus-ring-width (see palettes).
-  &.is-phone {
-    --nav-item-padding: calc(16px * var(--density-modifier)) var(--side-padding);
-  }
 
-  &.is-mobile.theme-light {
-    --background-modifier-form-field: var(--interactive-normal);
-    --interactive-normal: var(--background-secondary);
-  }
-  &.is-mobile.theme-dark {
-    --settings-background: var(--background-secondary);
-    --setting-items-background: var(--background-secondary-alt);
-
-    .modal.mod-sidebar-layout {
-      --background-modifier-border: color-mix(in srgb, var(--background-secondary), white 15%);
-    }
-  }
-  &.is-phone.theme-dark {
-    --modal-sidebar-background: var(--background-secondary);
-    --mobile-sidebar-background: var(--background-primary);
-  }
+  // Mobile/tablet token overrides removed — mobile now falls back to
+  // Obsidian's default styling (desktop macOS frosted glass is untouched).
 
   &.theme-light {
     --divider-color: color-mix(in srgb, var(--background-secondary), black 7.5%);
@@ -167,12 +134,6 @@ body {
   button:where(:not(.clickable-icon, .ant-switch, .workspace-leaf-content:not([data-type="markdown"]) button, .copy-code-button)) {
     padding: 4px 12px;
   }
-  &.is-phone button:where(:not(.clickable-icon, .ant-switch, .workspace-leaf-content:not([data-type="markdown"]) button, .copy-code-button)) {
-    padding: 0 var(--side-padding);
-  }
-  &.is-tablet button:where(:not(.clickable-icon, .ant-switch, .workspace-leaf-content:not([data-type="markdown"]) button, .copy-code-button)) {
-    padding: 4px var(--side-padding);
-  }
   &:not(.is-mobile) {
     --tab-action-width: 40px;
 
@@ -196,16 +157,6 @@ body {
   --slider-thumb-radius: var(--toggle-thumb-radius);
   --slider-track-height: 6px;
   --slider-track-background: var(--background-modifier-border-hover);
-
-  &.is-mobile {
-    --slider-thumb-y: -9px;
-    --slider-thumb-height: 24px;
-    --slider-thumb-width: 37px;
-
-    input[type="range"]::-webkit-slider-thumb:active {
-      scale: 1.4;
-    }
-  }
 
   input[type="range"]::-webkit-slider-thumb {
     transition: var(--anim-duration-moderate) var(--anim-motion-baseline);
@@ -232,17 +183,6 @@ body {
   --toggle-s-thumb-height: var(--toggle-thumb-height);
   --toggle-s-thumb-width: var(--toggle-thumb-width);
   --toggle-s-width: var(--toggle-width);
-
-  &.is-mobile {
-    --toggle-border-width: 2px;
-    --toggle-thumb-height: 24px;
-    --toggle-thumb-width: 37px;
-    --toggle-width: 68px;
-
-    // Mobile toggle follows the mood accent (same as desktop + Obsidian 1.13+
-    // "sliders use accent color"). Previously hardcoded to --color-green, which
-    // broke the "100% colour driven by mood" brand contract.
-  }
 
   .checkbox-container {
     box-shadow: none;
@@ -277,20 +217,8 @@ body {
       background-color: var(--raised-background);
     }
   }
-  &.is-mobile .checkbox-container:active:after {
-    --toggle-border-width: -6px;
-    --toggle-thumb-height: 40px;
-    --toggle-thumb-width: 59px;
-    --toggle-s-border-width: var(--toggle-border-width);
-    --toggle-s-thumb-height: var(--toggle-thumb-height);
-    --toggle-s-thumb-width: var(--toggle-thumb-width);
-  }
 
   // Dropdown
-  &.is-mobile {
-    --dropdown-padding-start: var(--side-padding);
-  }
-
   select:focus-visible,
   .combobox-button:focus-visible,
   .dropdown:focus-visible {
@@ -326,9 +254,6 @@ body {
       border-radius: 100vh;
       background-color: var(--background-modifier-hover);
     }
-  }
-  &.is-mobile .search-input-container::before {
-    inset-inline-start: 12px;
   }
 
   // Ribbon

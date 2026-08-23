@@ -391,60 +391,7 @@ body:not(.is-phone) {
   }
 }
 
-body.is-phone {
-  .modal.mod-sidebar-layout,
-  .mod-sidebar-layout.mod-settings {
-    box-shadow: none;
-
-    .modal-header {
-      padding: 0;
-      align-items: center;
-      display: inline;
-      z-index: var(--z-content);
-    }
-    .modal-title {
-      display: flex;
-      align-items: center;
-      min-width: fit-content;
-      max-width: 0;
-    }
-    // No-:has: the large-title treatment for top-level pages is dropped —
-    // the back button is a child of .modal-title (titleEl.createDiv), so
-    // its absence cannot be detected without :has. Titles render at the
-    // default size on all pages.
-    .modal-setting-back-button {
-      inset-inline-start: 8px;
-      bottom: unset;
-    }
-
-    .vertical-tab-header-group-title {
-      display: none;
-    }
-  }
-
-  .modal.mod-settings .modal-title {
-    margin-top: var(--safe-area-inset-top);
-    height: var(--touch-size-m);
-  }
-  .modal.mod-community-modal .modal-title {
-    height: calc(var(--touch-size-m) + 16px);
-  }
-}
-
-body.is-tablet {
-  &.theme-dark {
-    --settings-background: var(--background-secondary);
-    --setting-items-background: var(--background-primary);
-  }
-
-  .modal.mod-sidebar-layout,
-  .mod-sidebar-layout.mod-settings {
-    .vertical-tab-header-group-title,
-    .vertical-tab-nav-item {
-      padding: calc(12px * var(--density-modifier)) 16px;
-    }
-  }
-}
+// Mobile adaptation removed — falls back to Obsidian default mobile settings.
 
 // Obsidian 1.13 standalone Settings window: no `.modal` wrapper, so the
 // canvas-colored content area must be set explicitly here. This restores the

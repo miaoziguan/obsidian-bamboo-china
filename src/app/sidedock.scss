@@ -9,14 +9,6 @@ body {
   --divider-vertical-height: 100%;
 }
 
-body.is-mobile {
-  --nav-item-padding: calc(10px * var(--density-modifier)) 24px;
-  --nav-item-color: var(--text-muted);
-  --nav-item-size: var(--font-ui-small);
-  --nav-item-weight-active: var(--font-medium);
-  --nav-item-children-margin-start: 12px;
-}
-
 @keyframes workspaceLeafIn {
   from {
     opacity: 0;
