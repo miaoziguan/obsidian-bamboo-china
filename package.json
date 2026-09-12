@@ -1,6 +1,6 @@
 {
   "name": "obsidian-bamboo-china",
-  "version": "3.2.70",
+  "version": "3.2.71",
   "description": "Bamboo China — a native, minimal Obsidian theme.",
   "author": "羽鳞君",
   "license": "MIT",
@@ -17,7 +17,6 @@
     "deploy": "node scripts/deploy.mjs",
     "release": "npm run build && npm run deploy",
     "sync": "npm run build:min && npm run deploy",
-
     "preversion": "npm run build",
     "version": "node scripts/version-bump.mjs && git add manifest.json versions.json theme.css",
     "postversion": "git push --follow-tags"
