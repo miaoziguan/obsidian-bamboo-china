@@ -32,7 +32,9 @@ body:not(.is-phone) {
 
   &:not(.is-popout-window) .workspace-tabs:not(.mod-stacked) .mod-root {
     .workspace-tab-container {
-      background-color: color-mix(in srgb, var(--background-primary) 75%, transparent);
+      // 实色化画布：原先 75% 透明会透出系统暗色 vibrancy，浅色模式下画布发暗。
+      // 改为实色，浅/暗切换干净重绘（玻璃层次由 ribbon/titlebar 的 backdrop-filter 保留）。
+      background-color: var(--background-primary);
     }
 
     .view-header,
@@ -80,7 +82,8 @@ body:not(.is-phone) {
     }
 
     .workspace:is(.is-left-sidedock-open, .is-right-sidedock-open) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
-      background-color: color-mix(in srgb, var(--background-primary) 75%, transparent);
+      // 实色化激活 tab（同画布修复：去掉 75% 透明，避免浅色模式下激活 tab 透出暗色 vibrancy）
+      background-color: var(--background-primary);
       box-shadow: var(--shadow-tab);
     }
   }

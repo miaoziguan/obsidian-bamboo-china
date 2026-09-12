@@ -203,7 +203,12 @@ body :is(
 }
 
 .theme-light {
-  --workspace-background-translucent: color-mix(in srgb, var(--background-secondary) calc(var(--translucent-light-opacity) * 100%), transparent);
+  // 浅色模式窗口背景无条件实色化。原写法 color-mix(... 0%, transparent) 完全透明，
+  // 透明窗口下露出 macOS 系统 vibrancy（跟随系统外观，不随 Obsidian 浅色切换），
+  // 且本主题的 prefers-color-scheme 跟随 Obsidian 外观而非系统，旧 media 兜底无效 →
+  // 切回浅色时 workspace 仍透出系统暗色，整体"切不回浅色"。
+  // 改为直接使用主题框架色，浅/暗切换完全由 CSS 变量驱动（composer 同款思路）。
+  --workspace-background-translucent: var(--background-secondary);
 
   --color-red-rgb: 254, 112, 112;
   --color-orange-rgb: 242, 154, 100;
@@ -279,16 +284,9 @@ body:not(.is-mobile) {
 }
 
 // Translucent window
-@media (prefers-color-scheme: light) {
-  .theme-dark {
-    --workspace-background-translucent: var(--background-secondary);
-  }
-}
-@media (prefers-color-scheme: dark) {
-  .theme-light {
-    --workspace-background-translucent: var(--background-secondary);
-  }
-}
+// 注：浅/暗窗口背景统一由 .theme-light/.theme-dark 上的 --workspace-background-translucent
+// 直接驱动（见上方），不再用 prefers-color-scheme 兜底——本主题的 prefers-color-scheme
+// 跟随 Obsidian 外观而非系统外观，旧 media 兜底在"系统≠Obsidian"时不会触发，反而掩盖 bug。
 .is-translucent {
   --blur-s: none;
   --blur-m: none;

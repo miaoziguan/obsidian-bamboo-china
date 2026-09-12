@@ -5,6 +5,7 @@
   "author": "羽鳞君",
   "license": "MIT",
   "private": true,
+  "tag-version-prefix": "",
   "scripts": {
     "build": "node scripts/gen-mood-tokens.mjs && sass src/theme.scss theme.css --no-source-map --style=compressed && npx --yes csso-cli theme.css --output theme.css && node scripts/verify-mood-parity.mjs",
     "build:min": "npm run build",
@@ -15,7 +16,11 @@
     "watch": "sass --watch src/theme.scss theme.css --no-source-map --style=expanded",
     "deploy": "node scripts/deploy.mjs",
     "release": "npm run build && npm run deploy",
-    "sync": "npm run build:min && npm run deploy"
+    "sync": "npm run build:min && npm run deploy",
+
+    "preversion": "npm run build",
+    "version": "node scripts/version-bump.mjs && git add manifest.json versions.json theme.css",
+    "postversion": "git push --follow-tags"
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",
