@@ -5,9 +5,6 @@
   "author": "羽鳞君",
   "license": "MIT",
   "private": true,
-  "config": {
-    "tag-version-prefix": ""
-  },
   "scripts": {
     "build": "node scripts/gen-mood-tokens.mjs && sass src/theme.scss theme.css --no-source-map --style=compressed && npx --yes csso-cli theme.css --output theme.css && node scripts/verify-mood-parity.mjs",
     "build:min": "npm run build",
