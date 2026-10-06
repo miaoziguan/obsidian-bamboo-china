@@ -15,7 +15,7 @@ body:not(.is-mobile) {
       opacity: 0.5;
     }
     .modal.mod-settings .vertical-tab-header,
-    .mod-sidedock.mod-left-split,
+    .mod-sidedock:is(.mod-left-split,.mod-primary-split),
     .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
       background-color: var(--background-modifier-hover);
       box-shadow: none;
@@ -24,33 +24,33 @@ body:not(.is-mobile) {
   }
 
   // Side panels
-  &.is-fullscreen .mod-sidedock.mod-left-split {
+  &.is-fullscreen .mod-sidedock:is(.mod-left-split,.mod-primary-split) {
     border-radius: var(--radius-m);
 
-    .mod-sidedock.mod-left-split .mod-top-left-space .workspace-tab-header-container {
+    .mod-sidedock:is(.mod-left-split,.mod-primary-split) .mod-top-left-space .workspace-tab-header-container {
       height: calc(var(--header-height) - 8px);
       padding-left: var(--frame-left-space, 140px);
     }
   }
 
   &.show-ribbon {
-    &:not(.mod-macos) .workspace-ribbon.mod-left:not(.is-collapsed),
-    &.mod-macos.is-frameless:not(.is-hidden-frameless) .workspace-ribbon.mod-left:not(.is-collapsed) {
+    &:not(.mod-macos) .workspace-ribbon:is(.mod-left,.mod-primary):not(.is-collapsed),
+    &.mod-macos.is-frameless:not(.is-hidden-frameless) .workspace-ribbon:is(.mod-left,.mod-primary):not(.is-collapsed) {
       margin-block: 8px;
     }
-    &:not(.mod-macos) .workspace-ribbon.mod-left:not(.is-collapsed) .sidebar-toggle-button {
+    &:not(.mod-macos) .workspace-ribbon:is(.mod-left,.mod-primary):not(.is-collapsed) .sidebar-toggle-button {
       height: calc(var(--header-height) - 24px);
     }
-    &.hover-ribbon-off .workspace-ribbon.mod-left:not(.is-collapsed) {
+    &.hover-ribbon-off .workspace-ribbon:is(.mod-left,.mod-primary):not(.is-collapsed) {
       padding-left: 16px;
     }
-    &.hover-ribbon-off .mod-sidedock.mod-left-split:not(.is-sidedock-collapsed) {
+    &.hover-ribbon-off .mod-sidedock:is(.mod-left-split,.mod-primary-split):not(.is-sidedock-collapsed) {
       margin-left: calc(-1 * var(--ribbon-width) + 8px);
       padding-left: var(--ribbon-width);
     }
 
-    .workspace-ribbon.mod-left .sidebar-toggle-button .clickable-icon:hover,
-    .workspace-ribbon.mod-left .side-dock-actions .side-dock-ribbon-action:hover {
+    .workspace-ribbon:is(.mod-left,.mod-primary) .sidebar-toggle-button .clickable-icon:hover,
+    .workspace-ribbon:is(.mod-left,.mod-primary) .side-dock-actions .side-dock-ribbon-action:hover {
       @include mx.ribbon-icon-hover-reset;
     }
   }
@@ -79,13 +79,13 @@ body:not(.is-mobile) {
   .mod-root .workspace-tab-header-container {
     transition: background-color var(--anim-duration-moderate);
   }
-  .mod-sidedock.mod-left-split {
+  .mod-sidedock:is(.mod-left-split,.mod-primary-split) {
     z-index: var(--z-sidedock);
     height: -webkit-fill-available;
     overflow: hidden;
   }
 
-  .mod-sidedock.mod-left-split .mod-top-left-space .workspace-tab-header-container {
+  .mod-sidedock:is(.mod-left-split,.mod-primary-split) .mod-top-left-space .workspace-tab-header-container {
     padding-block: 0px;
     // 固定 140px 兜底：macOS 红绿灯延伸到约 92px。用固定值 +，
     // 避免 --frame-left-space 未定义导致 calc()/max() 整条非法。
@@ -93,13 +93,13 @@ body:not(.is-mobile) {
     // 但 macOS 红绿灯区需要 ~92px+，这里要压过 hover-ribbon 的值而非被它覆盖。
     padding-left: 140px;
   }
-  .mod-sidedock.mod-left-split .mod-top-left-space .workspace-tab-header-container,
-  .mod-sidedock.mod-left-split .mod-top-left-space .workspace-tab-header-container .sidebar-toggle-button {
+  .mod-sidedock:is(.mod-left-split,.mod-primary-split) .mod-top-left-space .workspace-tab-header-container,
+  .mod-sidedock:is(.mod-left-split,.mod-primary-split) .mod-top-left-space .workspace-tab-header-container .sidebar-toggle-button {
     min-height: var(--header-height);
     max-height: var(--header-height);
   }
 
-  .mod-sidedock.mod-right-split > .workspace-leaf-resize-handle {
+  .mod-sidedock:is(.mod-right-split,.mod-secondary-split) > .workspace-leaf-resize-handle {
     border-color: var(--divider-color);
   }
 

@@ -4,13 +4,13 @@ body:not(.is-mobile) {
 
   // Subtle right-edge highlight on the collapsed ribbon so users know
   // there's an interactive panel hiding at the screen edge.
-  .workspace-ribbon.mod-left:not(:hover) {
+  .workspace-ribbon:is(.mod-left,.mod-primary):not(:hover) {
     box-shadow: inset -1px 0 0 0 var(--background-modifier-border);
   }
 }
 
 // Window drag fix
-body:not(.is-mobile) .workspace-ribbon.mod-left:hover ~ .mod-root {
+body:not(.is-mobile) .workspace-ribbon:is(.mod-left,.mod-primary):hover ~ .mod-root {
   div:is(.workspace-tab-header-container, .workspace-tab-header-container-inner) {
     -webkit-app-region: no-drag;
   }
@@ -22,7 +22,7 @@ body:not(.is-mobile):not(.hover-ribbon-off) {
   // In hover-ribbon mode only the two icon groups should be visible.
   // Hide the sidebar toggle button and ANY other stray child / pseudo-element
   // so no stray dot is left at the top of the ribbon.
-  .workspace-ribbon.mod-left {
+  .workspace-ribbon:is(.mod-left,.mod-primary) {
     &::before,
     &::after {
       display: none;
@@ -33,8 +33,8 @@ body:not(.is-mobile):not(.hover-ribbon-off) {
   // dot is left behind when the ribbon fades out. The sidebar toggle button is
   // intentionally NOT hidden here — it stays visible so it can coexist with the
   // hover-ribbon.
-  .workspace-ribbon.mod-left > *:not(.side-dock-actions):not(.side-dock-settings):not(.sidebar-toggle-button),
-  .workspace-ribbon.mod-left > .clickable-icon:not(.sidebar-toggle-button) {
+  .workspace-ribbon:is(.mod-left,.mod-primary) > *:not(.side-dock-actions):not(.side-dock-settings):not(.sidebar-toggle-button),
+  .workspace-ribbon:is(.mod-left,.mod-primary) > .clickable-icon:not(.sidebar-toggle-button) {
     display: none;
     visibility: hidden;
     width: 0;
@@ -49,7 +49,7 @@ body:not(.is-mobile):not(.hover-ribbon-off) {
   // hover-ribbon mode. Pull it out of the ribbon's floating hidden state so it
   // does not fade away or leave a stray dot.
   .sidebar-toggle-button.mod-left,
-  .workspace-ribbon.mod-left .sidebar-toggle-button {
+  .workspace-ribbon:is(.mod-left,.mod-primary) .sidebar-toggle-button {
     display: flex;
     visibility: visible;
     opacity: 1;
@@ -57,7 +57,7 @@ body:not(.is-mobile):not(.hover-ribbon-off) {
     pointer-events: auto;
   }
 
-  .workspace-ribbon.mod-left {
+  .workspace-ribbon:is(.mod-left,.mod-primary) {
     position: absolute;
     top: 0;
     left: 0;
@@ -108,7 +108,7 @@ body:not(.is-mobile):not(.hover-ribbon-off) {
       padding: var(--space-6);
     }
   }
-  .workspace-ribbon.mod-left:hover {
+  .workspace-ribbon:is(.mod-left,.mod-primary):hover {
     opacity: 1;
     transform: none;
     // Enter: smooth expo slide-in from the left + ease-out fade-in.
@@ -125,15 +125,15 @@ body:not(.is-mobile):not(.hover-ribbon-off) {
 
   // Respect reduced-motion: drop the slide, keep only a quick crossfade.
   @media (prefers-reduced-motion: reduce) {
-    .workspace-ribbon.mod-left,
-    .workspace-ribbon.mod-left:hover {
+    .workspace-ribbon:is(.mod-left,.mod-primary),
+    .workspace-ribbon:is(.mod-left,.mod-primary):hover {
       transform: none;
       transition: opacity 120ms var(--anim-motion-baseline);
     }
   }
 
-  .workspace-ribbon.mod-left.is-collapsed:hover,
-  .workspace-ribbon.mod-left.is-collapsed:hover + .mod-sidedock {
+  .workspace-ribbon:is(.mod-left,.mod-primary).is-collapsed:hover,
+  .workspace-ribbon:is(.mod-left,.mod-primary).is-collapsed:hover + .mod-sidedock {
     transition-delay: var(--hover-ribbon-delay);
   }
 
@@ -142,9 +142,9 @@ body:not(.is-mobile):not(.hover-ribbon-off) {
     // 交通灯（红绿灯）留白：hover 与非 hover 保持同一 padding-left，避免
     // 悬停 ribbon 时 tab-header-container 横向收缩，让「文件列表」漂移。
     // ribbon 是 absolute 覆盖层，浮出时无需为它腾挪内容位置。
-    .workspace-ribbon.mod-left:not(.is-collapsed):hover ~ .mod-sidedock.mod-left-split .mod-top-left-space .workspace-tab-header-container,
-    .workspace-ribbon.mod-left:not(.is-collapsed):not(:hover) ~ .mod-sidedock.mod-left-split .mod-top-left-space .workspace-tab-header-container,
-    .workspace-ribbon.mod-left.is-collapsed ~ .mod-root > div:first-of-type .workspace-tab-header-container {
+    .workspace-ribbon:is(.mod-left,.mod-primary):not(.is-collapsed):hover ~ .mod-sidedock:is(.mod-left-split,.mod-primary-split) .mod-top-left-space .workspace-tab-header-container,
+    .workspace-ribbon:is(.mod-left,.mod-primary):not(.is-collapsed):not(:hover) ~ .mod-sidedock:is(.mod-left-split,.mod-primary-split) .mod-top-left-space .workspace-tab-header-container,
+    .workspace-ribbon:is(.mod-left,.mod-primary).is-collapsed ~ .mod-root > div:first-of-type .workspace-tab-header-container {
       padding-left: 100px;
     }
   }

@@ -80,22 +80,22 @@ body.bold-folders .nav-folder-title {
 }
 
 // Ribbon
-body.mod-macos.is-hidden-frameless .workspace-ribbon.mod-left {
+body.mod-macos.is-hidden-frameless .workspace-ribbon:is(.mod-left,.mod-primary) {
   padding-top: 0;
 }
-.workspace-ribbon.mod-left {
+.workspace-ribbon:is(.mod-left,.mod-primary) {
   border-right: none;
   z-index: var(--z-sidedock);
   transition: var(--anim-duration-moderate);
   position: relative;
 }
-.workspace-ribbon.mod-left:not(.is-collapsed) {
+.workspace-ribbon:is(.mod-left,.mod-primary):not(.is-collapsed) {
   padding-left: 12px;
 }
-.workspace-ribbon.mod-left:before {
+.workspace-ribbon:is(.mod-left,.mod-primary):before {
   content: none;
 }
-.workspace-ribbon.mod-left .sidebar-toggle-button {
+.workspace-ribbon:is(.mod-left,.mod-primary) .sidebar-toggle-button {
   position: relative;
   display: flex;
   height: var(--header-height);
@@ -104,32 +104,32 @@ body.mod-macos.is-hidden-frameless .workspace-ribbon.mod-left {
   align-items: center;
   justify-content: center;
 }
-.workspace-ribbon.mod-left .sidebar-toggle-button .clickable-icon {
+.workspace-ribbon:is(.mod-left,.mod-primary) .sidebar-toggle-button .clickable-icon {
   pointer-events: auto;
   z-index: var(--z-content);
 }
-.workspace-ribbon.mod-left .side-dock-actions {
+.workspace-ribbon:is(.mod-left,.mod-primary) .side-dock-actions {
   gap: 4px;
   transition: var(--anim-duration-moderate);
   z-index: var(--z-content);
   color: var(--icon-color);
 }
-.workspace-ribbon.mod-left .sidebar-toggle-button .clickable-icon,
-.workspace-ribbon.mod-left .side-dock-actions .side-dock-ribbon-action {
+.workspace-ribbon:is(.mod-left,.mod-primary) .sidebar-toggle-button .clickable-icon,
+.workspace-ribbon:is(.mod-left,.mod-primary) .side-dock-actions .side-dock-ribbon-action {
   width: var(--tab-action-width);
 }
 
-body:not(.mod-macos):not(.is-mobile) .workspace-ribbon.mod-left,
-body.mod-macos:not(.is-hidden-frameless):not(.is-mobile) .workspace-ribbon.mod-left {
+body:not(.mod-macos):not(.is-mobile) .workspace-ribbon:is(.mod-left,.mod-primary),
+body.mod-macos:not(.is-hidden-frameless):not(.is-mobile) .workspace-ribbon:is(.mod-left,.mod-primary) {
   margin-top: 0;
 }
-body:not(.mod-macos):not(.is-mobile) .workspace-ribbon.mod-left .sidebar-toggle-button,
-body.mod-macos:not(.is-hidden-frameless):not(.is-mobile) .workspace-ribbon.mod-left .sidebar-toggle-button {
+body:not(.mod-macos):not(.is-mobile) .workspace-ribbon:is(.mod-left,.mod-primary) .sidebar-toggle-button,
+body.mod-macos:not(.is-hidden-frameless):not(.is-mobile) .workspace-ribbon:is(.mod-left,.mod-primary) .sidebar-toggle-button {
   height: auto;
   padding: 0;
   margin: 0 auto;
 }
-body:not(.mod-macos):not(.is-mobile) .workspace-ribbon.mod-left .sidebar-toggle-button {
+body:not(.mod-macos):not(.is-mobile) .workspace-ribbon:is(.mod-left,.mod-primary) .sidebar-toggle-button {
   height: calc(var(--header-height) - 16px);
 }
 
@@ -186,28 +186,28 @@ body:not(.nav-action-center) .mod-sidedock .workspace-leaf-content .nav-header:f
 // 以左栏为标准统一：右栏 (.mod-right-split / .mod-top-right-space) 复用与左栏
 // 完全一致的整条隐藏 + 悬停淡入逻辑，两侧行为镜像。
 body:not(.is-mobile) {
-  .mod-sidedock.mod-left-split .mod-top-left-space .workspace-tab-header-container,
-  .mod-sidedock.mod-right-split .mod-top-right-space .workspace-tab-header-container {
+  .mod-sidedock:is(.mod-left-split,.mod-primary-split) .mod-top-left-space .workspace-tab-header-container,
+  .mod-sidedock:is(.mod-right-split,.mod-secondary-split) .mod-top-right-space .workspace-tab-header-container {
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--anim-default);
   }
-  .mod-sidedock.mod-left-split:hover .mod-top-left-space .workspace-tab-header-container,
-  .mod-sidedock.mod-right-split:hover .mod-top-right-space .workspace-tab-header-container {
+  .mod-sidedock:is(.mod-left-split,.mod-primary-split):hover .mod-top-left-space .workspace-tab-header-container,
+  .mod-sidedock:is(.mod-right-split,.mod-secondary-split):hover .mod-top-right-space .workspace-tab-header-container {
     opacity: 1;
     pointer-events: auto;
   }
 }
 
 // Vault switcher
-body:not(.is-mobile) .workspace-split.mod-left-split .workspace-drawer-vault-actions .clickable-icon:first-child {
+body:not(.is-mobile) .workspace-split:is(.mod-left-split,.mod-primary-split) .workspace-drawer-vault-actions .clickable-icon:first-child {
   display: none;
 }
-body:not(.is-mobile) .mod-sidedock.mod-left-split .workspace-sidedock-vault-profile {
+body:not(.is-mobile) .mod-sidedock:is(.mod-left-split,.mod-primary-split) .workspace-sidedock-vault-profile {
     background-color: transparent;
     border-top: 1px solid var(--background-modifier-border);
   }
-body:not(.is-mobile) .mod-sidedock.mod-left-split {
+body:not(.is-mobile) .mod-sidedock:is(.mod-left-split,.mod-primary-split) {
   .workspace-sidedock-vault-profile {
     position: absolute;
     inset: auto 0 0;

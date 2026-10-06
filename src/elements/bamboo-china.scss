@@ -257,8 +257,8 @@ body {
   }
 
   // Ribbon
-  .workspace-ribbon.mod-left .sidebar-toggle-button .clickable-icon:hover,
-  .workspace-ribbon.mod-left .side-dock-actions .side-dock-ribbon-action:hover {
+  .workspace-ribbon:is(.mod-left,.mod-primary) .sidebar-toggle-button .clickable-icon:hover,
+  .workspace-ribbon:is(.mod-left,.mod-primary) .side-dock-actions .side-dock-ribbon-action:hover {
     @include mx.ribbon-icon-hover-reset;
   }
 

@@ -156,7 +156,7 @@ bug（一行内多个 `{` 只 `push` 1 次却 `pop` 多次，导致后续所有�
    - `.workspace-split.mod-root`（:7-26）：组件无专属旗舰文件，寄居通用旗舰文件合理；同组件 `.mod-vertical` 已在 `layouts/bamboo-china.scss`，本即布局语义。
    - `.modal.mod-sidebar-layout` 的 `--background-modifier-border`（:102）：写在 `&.is-mobile.theme-dark` **变量块**内，与 `bamboo-china-dialog/settings` 的 `:not(.is-mobile)` 作用域**互斥不冲突**；拆出会破坏「theme-dark 变量集中」内聚。
    - `.modal-close-button:hover` / `.modal-header-button:hover`（:157-161）：与 `.clickable-icon:hover` 合并在**图标 hover 统一块**；抽离破坏内聚。
-   - `.workspace-ribbon.mod-left ...`（:303-306）：ribbon 图标 hover，无专属文件，合理寄居；`.workspace-leaf-content[data-mode]`（:338-345）/ 模式按钮（:347-351）：编辑器/侧栏语义，无专属旗舰文件。
+   - `.workspace-ribbon:is(.mod-left, .mod-primary) ...`（:303-306）：ribbon 图标 hover，无专属文件，合理寄居；`.workspace-leaf-content[data-mode]`（:338-345）/ 模式按钮（:347-351）：编辑器/侧栏语义，无专属旗舰文件。
    - **真 stray 判定标准**：组件**已有专属旗舰文件**（如 modal→dialog、settings→settings、prompt→prompt），但规则却散在通用 `bamboo-china.scss`。经核查，本文件不存在此类独立块——残留的 `.modal*` 均是与通用块强耦合的顺带规则。
    - **结论**：保留这些规则不动。真正该守的纪律是「新增组件才有专属文件时归位」+「防同属性跨层静默覆盖」（见 §5.4）。
 4. **给 bamboo 层加文档头**：在 `elements/bamboo-china.scss` 顶部用注释声明「本文件管辖：mac/自适应关闭的 Cupertino 外观；勿在此写 Win/Linux 专属规则；非 tab/modal/settings/prompt 专属的旗舰块不要塞这里」。
