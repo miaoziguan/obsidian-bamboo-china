@@ -69,7 +69,10 @@ body:not(.is-mobile) {
 body {
   --side-padding: 20px;
 
-  --p-spacing: 1rem;
+  // `--p-spacing` is declared once, in editor/editor.scss (1.75rem). It used to
+  // be re-declared here as 1rem, which silently won (this file imports later)
+  // and collapsed paragraph gaps to 16px — *less* than the 25.6px line gap, so
+  // paragraphs ran together. Keep the single declaration so 段距 > 行距 holds.
 
   --input-shadow: none;
   --input-shadow-hover: none;

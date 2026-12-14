@@ -20,11 +20,16 @@ body {
     border: none;
     background-color: var(--modal-background);
   }
-  .cm-tooltip,
-  .notice {
+  // Split from `.cm-tooltip` so each surface reads its own token (declared in
+  // app/dialog.scss). `backdrop-filter` has no token — keep it as a property.
+  .cm-tooltip {
     backdrop-filter: var(--raised-blur);
     border: none;
     background-color: var(--modal-background);
+  }
+  .notice {
+    backdrop-filter: var(--raised-blur);
+    background-color: var(--notice-background);
   }
 }
 
@@ -89,23 +94,26 @@ body:not(.is-mobile) {
 }
 
 // Notice & Tooltip
+// Property fallbacks for ≤1.14.2, where the `--notice-*` / `--tooltip-*` tokens
+// are not yet consumed by Obsidian. Every value is the token declared in
+// app/dialog.scss — do not inline literals here.
 body {
   .notice {
-    box-shadow: var(--shadow-l);
-    border-radius: var(--radius-m);
-    padding: calc(16px * var(--density-modifier)) var(--side-padding);
-    color: var(--text-normal);
+    box-shadow: var(--notice-shadow);
+    border-radius: var(--notice-radius);
+    color: var(--notice-color);
   }
 
   .tooltip {
-    --background-modifier-message: var(--background-primary);
+    // A soft halo instead of a hard drop shadow; there is no token for `filter`.
     filter: drop-shadow(0 0 16px var(--background-modifier-box-shadow));
     animation: none;
-    box-shadow: none;
-    border-radius: var(--radius-l);
-    padding: 8px 16px;
-    color: var(--text-muted);
-    font-weight: var(--font-normal);
+    box-shadow: var(--tooltip-shadow);
+    background-color: var(--tooltip-background);
+    border-radius: var(--tooltip-radius);
+    padding: var(--tooltip-padding);
+    color: var(--tooltip-color);
+    font-weight: var(--tooltip-font-weight);
   }
 }
 

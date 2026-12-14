@@ -60,3 +60,35 @@ body:not(.is-mobile) {
 .canvas-card-menu .canvas-card-menu-button svg {
   transition: var(--anim-duration-moderate) var(--anim-motion-baseline);
 }
+
+// Bases
+// 1.14 shipped Bases (table / cards / list) and added kanban in the public 1.14
+// release. The surface is themed *only* through `--bases-*` tokens — the 116
+// `.bases-*` classes are a moving target across releases, the tokens are the
+// supported contract. Stock values already inherit our radius, background and
+// `--corner-shape` scale, so only where the default look fights the theme are
+// they overridden: the 1px hard card edge becomes the theme's hairline + resting
+// shadow, and kanban columns sit a step deeper than the canvas instead of
+// flushing with it.
+//
+// Deliberately `--shadow-tactile` (the platform-neutral resting shadow used by
+// code blocks and kbd) rather than `--shadow-xs`/`--shadow-s`: those two are
+// re-declared with the mac-only glass stack in elements/bamboo-china.scss, which
+// is far too heavy for a grid of cards and would make Bases look different on
+// mac vs elsewhere. Hover therefore only lifts the border colour — a calm,
+// consistent affordance. `--bases-table-border-color` is intentionally not set:
+// it falls back to `--table-border-color`, which editor/table.scss already
+// points at `--background-modifier-border`.
+body {
+  // Cards
+  --bases-cards-shadow: 0 0 0 1px var(--background-modifier-border), var(--shadow-tactile);
+  --bases-cards-shadow-hover: 0 0 0 1px var(--background-modifier-border-hover), var(--shadow-tactile);
+
+  // Kanban
+  --bases-kanban-card-shadow: var(--shadow-tactile);
+  --bases-kanban-card-shadow-hover: 0 0 0 1px var(--background-modifier-border-hover), var(--shadow-tactile);
+  --bases-kanban-column-background: var(--background-secondary-alt);
+
+  // Table — match the interface weight rather than Obsidian's default
+  --bases-table-header-weight: var(--font-medium);
+}

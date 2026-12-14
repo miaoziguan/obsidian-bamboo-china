@@ -5,6 +5,24 @@
     --callout-border-width: var(--divider-width);
     --callout-padding: var(--space-l);
     --callout-size: var(--font-text-size);
+    // Obsidian 1.16 indents callout bodies by default through
+    // `--callout-content-indent` (and asks themes that hide the icon to zero it).
+    // This theme draws that indent itself below, so zero the native one —
+    // otherwise content would be indented twice on 1.16. The variable is inert
+    // on ≤1.15, where the explicit margin below is the only indent.
+    --callout-content-indent: 0;
+
+    // How far the callout hue is pushed toward body text before being used as
+    // the title ink. Callout hues are pastel, and the title sits on that same
+    // tinted card, so the share matters: measured across all 13 callout types in
+    // all 11 moods, 25% gives 2.9–3.8:1 in LIGHT mode (fails AA) but 6.3–6.8:1
+    // in dark. 50% is the smallest light-mode share that clears 4.5:1
+    // everywhere. So: keep 25% for dark, raise to 50% for light.
+    --callout-title-ink: 25%;
+  }
+
+  body.theme-light {
+    --callout-title-ink: 50%;
   }
 
   .callout:not([data-callout="note-toolbar"]) {
@@ -35,7 +53,7 @@
 
     .callout-title-inner {
       --p-spacing: 0;
-      color: color-mix(in srgb, var(--callout-color), var(--text-normal) 25%);
+      color: color-mix(in srgb, var(--callout-color), var(--text-normal) var(--callout-title-ink));
     }
 
     .callout-fold {
@@ -43,7 +61,10 @@
     }
 
     .callout-content {
-      margin-left: calc(var(--icon-size) + 8px);
+      // Logical property so the indent mirrors correctly under RTL, where the
+      // icon sits on the right. Value unchanged from the previous physical
+      // `margin-left`.
+      margin-inline-start: calc(var(--icon-size) + 8px);
 
       // Prevent embedded tables from overflowing the callout boundary.
       // Tables default to min-width: auto in flex/grid contexts, which

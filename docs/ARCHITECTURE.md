@@ -79,12 +79,40 @@ macOS-only shape / chrome            src/elements/bamboo-china*.scss (mod-macos 
 default colour (宣纸竹青)             src/color-schemes/bamboo-china.scss
 a 意境 mood value                     mood-parity-baseline.json  → then `npm run build`
 layout / structure                    src/layouts/<layout>.scss
+Bases (table / cards / list / kanban) src/app/core-plugins.scss (`--bases-*` tokens only)
+notice & tooltip surfaces            src/app/dialog.scss (tokens) + elements/bamboo-china-dialog.scss
 ```
 
 If a change "doesn't take effect", it is almost always a **cross-layer override**: a
 later import (e.g. an `elements/bamboo-china*` refinement or a `body.mod-macos` branch)
 re-declares the same property and wins. Read the output of
 `node scripts/audit_cascade.mjs`.
+
+### Following new Obsidian releases (token-first rule)
+
+Obsidian has been steadily converting its chrome into **design tokens** — `--notice-*`
+and `--tooltip-*` (1.14.3), `--tab-inner-*` / `--tab-container-*` (1.14.3),
+`--mermaid-*` (1.15), `--footnote-ref-*` and `--callout-content-indent` (1.16),
+`--code-inline-*` (1.16.1), plus the whole `--bases-*` family (1.14–1.15.1). Those are
+the **supported contract**; the class names (`.bases-*`, `.pele-*`) are not — they
+churn between releases.
+
+The rule when adopting one:
+
+1. **Declare the token once**, in the file that owns the component (`src/app/…` base
+   layer), never as a literal at the use site.
+2. **Keep a property fallback that references the token** —
+   `padding: var(--notice-padding)` — because `manifest.json`'s `minAppVersion` is
+   lower than the release that introduced the token. The property carries old versions;
+   the token carries new markup. Both read the same value, so they cannot drift.
+3. Only declare a token when the theme actually wants to differ from stock. Inheriting
+   the stock default is preferable to restating it (`--bases-table-border-color` is
+   deliberately left unset because it falls back to `--table-border-color`, already
+   themed).
+4. Custom properties substitute **where they are declared**, not where they are used —
+   an override like `.tooltip { --background-modifier-message: … }` silently does
+   nothing if `--tooltip-background` was resolved on `body`. Declare at the scope you
+   mean.
 
 ## 4. Guardrails (run by `npm test`)
 

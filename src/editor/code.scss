@@ -4,11 +4,39 @@ Syntax highlighting for code blocks.
 Obsidian renders fenced code with highlight.js, so tokens carry both the
 `token.*` (Prism-style) and `hljs-*` (highlight.js-style) class names.
 We map those onto the theme's semantic palette (--color-*) so the colors
-stay in sync with every color-scheme (Bamboo China / Material / Adwaita) and
-with both light and dark mode.
+stay in sync with every color-scheme and with both light and dark mode.
+
+Contrast note (measured): `--color-*` are accent-tinted, and in LIGHT mode they
+land at 2.3–2.6:1 on the near-white code surface — unreadable small text, well
+under WCAG AA. Dark mode is fine (5.3–6.6:1). So each token colour is routed
+through `--bc-code-*`, which mixes the semantic hue toward `--text-normal` by
+`--code-ink-mix`: 0% in dark (already passing), 45% in light (the smallest share
+that clears 4.5:1 for all seven token groups across all 11 moods). The hue
+identity survives; only the ink darkens.
 */
 
 @media screen, print {
+  body {
+    --code-ink-mix: 0%;
+
+    --bc-code-keyword: color-mix(in srgb, var(--color-purple), var(--text-normal) var(--code-ink-mix));
+    --bc-code-string: color-mix(in srgb, var(--color-green), var(--text-normal) var(--code-ink-mix));
+    --bc-code-number: color-mix(in srgb, var(--color-orange), var(--text-normal) var(--code-ink-mix));
+    --bc-code-function: color-mix(in srgb, var(--color-blue), var(--text-normal) var(--code-ink-mix));
+    --bc-code-property: color-mix(in srgb, var(--color-cyan), var(--text-normal) var(--code-ink-mix));
+    --bc-code-type: color-mix(in srgb, var(--color-pink), var(--text-normal) var(--code-ink-mix));
+    --bc-code-danger: color-mix(in srgb, var(--color-red), var(--text-normal) var(--code-ink-mix));
+    // Comments and punctuation stay deliberately quiet, but `--text-faint` was
+    // 1.8:1 (light) / 3.7:1 (dark) — too low to read at all. `--text-muted`
+    // reads 5.2:1 / 5.9:1 and is still a clear step below the code itself.
+    --bc-code-comment: var(--text-muted);
+    --bc-code-operator: var(--text-muted);
+  }
+
+  body.theme-light {
+    --code-ink-mix: 45%;
+  }
+
   // --- Rendered (Reading view / exported) code blocks ---
   .markdown-rendered pre code,
   .markdown-rendered .el-pre code {
@@ -21,7 +49,7 @@ with both light and dark mode.
     .hljs-selector-tag,
     .hljs-literal,
     .hljs-built_in {
-      color: var(--color-purple);
+      color: var(--bc-code-keyword);
     }
 
     // Strings / characters / regex
@@ -32,7 +60,7 @@ with both light and dark mode.
     .hljs-string,
     .hljs-meta .hljs-string,
     .hljs-regexp {
-      color: var(--color-green);
+      color: var(--bc-code-string);
     }
 
     // Comments / documentation / quotes
@@ -43,7 +71,7 @@ with both light and dark mode.
     .token.quote,
     .hljs-comment,
     .hljs-quote {
-      color: var(--text-faint);
+      color: var(--bc-code-comment);
       font-style: italic;
     }
 
@@ -54,7 +82,7 @@ with both light and dark mode.
     .hljs-number,
     .hljs-symbol,
     .hljs-link {
-      color: var(--color-orange);
+      color: var(--bc-code-number);
     }
 
     // Functions / methods
@@ -65,7 +93,7 @@ with both light and dark mode.
     .hljs-title.function_,
     .hljs-section,
     .hljs-name {
-      color: var(--color-blue);
+      color: var(--bc-code-function);
     }
 
     // Variables / properties / parameters
@@ -79,7 +107,7 @@ with both light and dark mode.
     .hljs-variable.constant_,
     .hljs-property,
     .hljs-params {
-      color: var(--color-cyan);
+      color: var(--bc-code-property);
     }
 
     // Types / classes / tags
@@ -93,7 +121,7 @@ with both light and dark mode.
     .hljs-selector-class,
     .hljs-selector-attr,
     .hljs-selector-pseudo {
-      color: var(--color-pink);
+      color: var(--bc-code-type);
     }
 
     // Operators / punctuation
@@ -104,18 +132,18 @@ with both light and dark mode.
     .hljs-meta,
     .hljs-operator,
     .hljs-punctuation {
-      color: var(--text-muted);
+      color: var(--bc-code-operator);
     }
 
     // Important / deleted / inserted (diffs, annotations)
     .token.important,
     .token.deleted,
     .hljs-deletion {
-      color: var(--color-red);
+      color: var(--bc-code-danger);
     }
     .token.inserted,
     .hljs-addition {
-      color: var(--color-green);
+      color: var(--bc-code-string);
     }
 
     // Emphasis helpers
@@ -141,7 +169,7 @@ with both light and dark mode.
     .hljs-selector-tag,
     .hljs-literal,
     .hljs-built_in {
-      color: var(--color-purple);
+      color: var(--bc-code-keyword);
     }
 
     .token.string,
@@ -152,7 +180,7 @@ with both light and dark mode.
     .cm-string-2,
     .hljs-string,
     .hljs-regexp {
-      color: var(--color-green);
+      color: var(--bc-code-string);
     }
 
     .token.comment,
@@ -162,7 +190,7 @@ with both light and dark mode.
     .cm-comment,
     .hljs-comment,
     .hljs-quote {
-      color: var(--text-faint);
+      color: var(--bc-code-comment);
       font-style: italic;
     }
 
@@ -172,7 +200,7 @@ with both light and dark mode.
     .cm-number,
     .hljs-number,
     .hljs-symbol {
-      color: var(--color-orange);
+      color: var(--bc-code-number);
     }
 
     .token.function,
@@ -181,7 +209,7 @@ with both light and dark mode.
     .cm-variable-2,
     .hljs-title,
     .hljs-title.function_ {
-      color: var(--color-blue);
+      color: var(--bc-code-function);
     }
 
     .token.property,
@@ -194,7 +222,7 @@ with both light and dark mode.
     .hljs-attr,
     .hljs-variable,
     .hljs-property {
-      color: var(--color-cyan);
+      color: var(--bc-code-property);
     }
 
     .token.type,
@@ -206,7 +234,7 @@ with both light and dark mode.
     .hljs-builtin-name,
     .hljs-selector-id,
     .hljs-selector-class {
-      color: var(--color-pink);
+      color: var(--bc-code-type);
     }
 
     .token.operator,
@@ -216,16 +244,16 @@ with both light and dark mode.
     .hljs-meta,
     .hljs-operator,
     .hljs-punctuation {
-      color: var(--text-muted);
+      color: var(--bc-code-operator);
     }
 
     .token.deleted,
     .hljs-deletion {
-      color: var(--color-red);
+      color: var(--bc-code-danger);
     }
     .token.inserted,
     .hljs-addition {
-      color: var(--color-green);
+      color: var(--bc-code-string);
     }
   }
 

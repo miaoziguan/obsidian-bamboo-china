@@ -148,9 +148,9 @@ settings:
     -
         id: line-height-normal
         title: 正文行间距
-        description: 调整正文的行间距。1.6 = 紧凑，1.8 = 中文阅读标准，2.2 = 宽松。
+        description: 调整正文行间距。主题默认 1.6；中文长文可调到 1.8–2.0 更透气，2.2 以上偏松。
         type: variable-number-slider
-        default: 1.8
+        default: 1.6
         min: 1.2
         max: 2.8
         step: 0.05

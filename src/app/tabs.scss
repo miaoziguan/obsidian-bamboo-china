@@ -300,6 +300,12 @@ body.mod-macos.is-frameless:not(.is-popout-window) .workspace {
 // 本文件先于 bamboo-china 导入，但本块写在 base 规则之后，故 mac 上仍正确压过 base。
 body:not(.is-mobile) {
   .mod-sidedock .workspace-tabs {
+    // Obsidian 1.14.3 drives tab-inner hover/active fills through `--tab-inner-*`
+    // tokens. Only the hover value differs from the stock transparent default
+    // here (the mac side-dock tab reads as a hover pill), so declare that one and
+    // consume it below — official markup and the property fallback then agree.
+    --tab-inner-background-hover: var(--background-modifier-hover);
+
     .workspace-tab-header-container-inner {
       -webkit-app-region: no-drag;
       gap: 0px;
@@ -336,7 +342,7 @@ body:not(.is-mobile) {
       padding: 8px;
     }
     .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
-      background-color: var(--background-modifier-hover);
+      background-color: var(--tab-inner-background-hover);
     }
     .sidebar-toggle-button,
     .workspace-tab-header-inner {

@@ -23,6 +23,15 @@
     --code-border-width: 1px;
     --code-size: var(--font-smallest);
 
+    // Obsidian 1.16 split inline code out of the block tokens: `--code-border-width`
+    // and `--code-radius` no longer reach inline code, so inline code would drop the
+    // 1px hairline and rounded corners this theme has always drawn. Re-point the new
+    // inline tokens at the same block values (ignored by ≤1.15, which still uses the
+    // block tokens directly). `--code-inline-background/-border-color/-size` already
+    // fall back to their block counterparts in 1.16 — no need to restate them.
+    --code-inline-border-width: var(--code-border-width);
+    --code-inline-radius: var(--code-radius);
+
     --embed-padding: 16px;
     --embed-max-height: none;
     --embed-background: var(--background-primary-alt);
@@ -228,6 +237,18 @@
     padding-right: 4px;
   }
 
+  // Footnote references — Obsidian 1.16 renders these as small rounded labels
+  // (no brackets in Reading view; `.cm-footref-label` in Live Preview) and
+  // styles them exclusively through `--footnote-ref-*` tokens. Shape and colour
+  // only: sizes stay at stock so the label keeps Obsidian's own rhythm. Inert on
+  // ≤1.15. `--text-accent` is covered by the STRICT contrast guard against the
+  // canvas these labels sit on, for every mood.
+  body {
+    --footnote-ref-background: var(--background-modifier-hover);
+    --footnote-ref-color: var(--text-accent);
+    --footnote-ref-radius: var(--radius-s);
+  }
+
   // Media
   img:not(.link-favicon),
   iframe,
@@ -299,6 +320,19 @@
     --tag-padding-y: 0;
     --tag-size: inherit;
     --tag-color-hover: var(--text-accent-hover);
+  }
+
+  // Tags (and property pills, which share `--tag-color`) sit on a 10% accent
+  // tint at rest and 20% on hover — NOT on the canvas. `check-palette-contrast`
+  // only checks `--text-accent` against the canvas, so it cannot see the loss:
+  // measured, 10 of 11 light moods were at 4.03–4.49:1 at rest and 4.1–4.4:1
+  // on hover, both under AA. Dark mode already passes (min 4.77:1).
+  // Mix toward body ink only in light mode; 12% rest / 20% hover are the
+  // smallest shares that clear 4.5:1 in every mood. Declared after
+  // `.unstyled-tags` so the 简约标签 toggle still gets the same guarantee.
+  body.theme-light {
+    --tag-color: color-mix(in srgb, var(--text-accent), var(--text-normal) 12%);
+    --tag-color-hover: color-mix(in srgb, var(--text-accent-hover), var(--text-normal) 20%);
   }
 
   // Lists

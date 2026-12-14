@@ -110,7 +110,35 @@ body:not(.is-phone) {
   --modal-radius: var(--radius-l);
 }
 
-// Notice
+// Notice & Tooltip
+// Obsidian 1.14.3 exposed these two surfaces as design tokens (`--notice-*`,
+// `--tooltip-*`). Values are declared once here and then consumed both by
+// Obsidian's own rules and by the property fallbacks below. That keeps ≤1.14.2
+// (where the tokens are unused) rendering identically to ≥1.14.3, and means a
+// future markup change cannot silently drop the theme's look — the tokens carry
+// it. Never restate these numbers as literals; reference the token.
+body {
+  --notice-background: var(--modal-background);
+  --notice-border: none;
+  --notice-color: var(--text-normal);
+  --notice-radius: var(--radius-m);
+  --notice-shadow: var(--shadow-l);
+  --notice-padding: calc(16px * var(--density-modifier)) var(--side-padding);
+
+  // No `--tooltip-background` on purpose: the stock value (`--background-modifier-message`,
+  // which this theme points at the frosted `--modal-background`) is the look we
+  // want, and tooltips already get `--raised-blur`. The old per-element
+  // `--background-modifier-message` override never took effect — custom
+  // properties substitute where they are *declared* (on body), so the tooltip
+  // inherited the resolved value regardless. Declaring it here would only have
+  // made tooltips opaque, which is not the theme.
+  --tooltip-color: var(--text-muted);
+  --tooltip-radius: var(--radius-l);
+  --tooltip-shadow: none;
+  --tooltip-padding: 8px 16px;
+  --tooltip-font-weight: var(--font-normal);
+}
+
 .notice-container {
   display: flex;
   flex-direction: column;
@@ -118,8 +146,8 @@ body:not(.is-phone) {
   overflow: visible;
 }
 .notice {
-  padding: calc(12px * var(--density-modifier)) 16px;
+  padding: var(--notice-padding);
+  border: var(--notice-border);
   margin-bottom: 0;
-  border: none;
   overflow: hidden;
 }
